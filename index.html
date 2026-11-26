@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+  <title>SpeedMath | Cálculo rápido</title>
+  <meta name="description" content="Jogo de cálculo mental contra o relógio, com níveis, sequência de acertos e ranking salvo no navegador.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Tela inicial -->
+  <main class="tela" id="tela-menu">
+    <div class="cartao menu">
+      <h1 class="marca">Speed<span>Math</span></h1>
+      <p class="sub">Resolva o máximo de contas que conseguir antes do tempo acabar.</p>
+
+      <h2>Modo</h2>
+      <div class="opcoes" role="radiogroup" aria-label="Modo">
+        <label><input type="radio" name="modo" value="relogio" checked><span><b>⏱ Contra o relógio</b><small>60 segundos, quantas der</small></span></label>
+        <label><input type="radio" name="modo" value="sobrevivencia"><span><b>❤️ Sobrevivência</b><small>3 vidas, tempo cada vez menor</small></span></label>
+      </div>
+
+      <h2>Nível</h2>
+      <div class="niveis" role="radiogroup" aria-label="Nível">
+        <label><input type="radio" name="nivel" value="facil" checked><span>Fácil<small>+ −</small></span></label>
+        <label><input type="radio" name="nivel" value="medio"><span>Médio<small>+ − ×</small></span></label>
+        <label><input type="radio" name="nivel" value="dificil"><span>Difícil<small>+ − × ÷</small></span></label>
+      </div>
+
+      <label class="nome">Seu nome no ranking<input id="nome" maxlength="14" placeholder="Jogador"></label>
+      <button class="btn grande" id="jogar">Jogar</button>
+      <button class="link" id="ver-ranking">🏆 Ver ranking</button>
+    </div>
+  </main>
+
+  <!-- Jogo -->
+  <main class="tela" id="tela-jogo" hidden>
+    <div class="hud">
+      <div class="hud__item"><small>Pontos</small><b id="pontos">0</b></div>
+      <div class="hud__item tempo"><small id="rot-tempo">Tempo</small><b id="tempo">60</b></div>
+      <div class="hud__item"><small id="rot-extra">Sequência</small><b id="extra">0</b></div>
+    </div>
+    <div class="barra-tempo"><i id="barra"></i></div>
+    <div class="conta-wrap">
+      <p class="mult" id="mult" aria-live="polite"></p>
+      <div class="conta" id="conta" aria-live="assertive"></div>
+      <div class="resposta" id="resposta" aria-label="Sua resposta">&nbsp;</div>
+      <p class="feedback" id="feedback"></p>
+    </div>
+    <div class="teclado" id="teclado" aria-label="Teclado numérico">
+      <button data-t="7">7</button><button data-t="8">8</button><button data-t="9">9</button>
+      <button data-t="4">4</button><button data-t="5">5</button><button data-t="6">6</button>
+      <button data-t="1">1</button><button data-t="2">2</button><button data-t="3">3</button>
+      <button data-t="-" class="fn" aria-label="Sinal de menos">±</button><button data-t="0">0</button><button data-t="apagar" class="fn" aria-label="Apagar">⌫</button>
+      <button data-t="pular" class="fn largo-t">Pular</button><button data-t="ok" class="ok largo-t">OK ↵</button>
+    </div>
+    <button class="link sair" id="sair">Sair do jogo</button>
+  </main>
+
+  <!-- Resultado -->
+  <main class="tela" id="tela-fim" hidden>
+    <div class="cartao fim">
+      <p class="selo" id="selo"></p>
+      <h2 id="fim-titulo">Fim de jogo!</h2>
+      <div class="placar-final"><b id="fim-pontos">0</b><span>pontos</span></div>
+      <div class="stats" id="stats"></div>
+      <details class="erros" id="erros-box"><summary id="erros-sum">Contas que você errou</summary><ul id="erros"></ul></details>
+      <div class="fim__btns"><button class="btn" id="de-novo">Jogar de novo</button><button class="btn claro" id="menu">Menu</button></div>
+      <h3>🏆 Ranking deste modo</h3>
+      <ol class="ranking" id="ranking-fim"></ol>
+    </div>
+  </main>
+
+  <dialog id="dlg-ranking" aria-labelledby="rk-titulo">
+    <div class="rk">
+      <div class="rk__topo"><h2 id="rk-titulo">🏆 Ranking</h2><button class="fechar" data-fechar aria-label="Fechar">×</button></div>
+      <div class="rk__abas" id="rk-abas"></div>
+      <ol class="ranking" id="ranking"></ol>
+      <button class="link" id="zerar">Apagar ranking</button>
+    </div>
+  </dialog>
+  <script src="js/script.js"></script>
+</body>
+</html>
